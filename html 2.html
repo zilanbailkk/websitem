@@ -1,0 +1,336 @@
+ <!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menü • Kafe</title>
+  <meta name="description" content="Lezzetli menümüz — başlangıçlar, ana yemekler, tatlılar ve içecekler." />
+  <style>
+    /* ======= Temel stil ve değişkenler ======= */
+    :root{
+      --bg:#140801;
+      --card:#ee63cb38;  
+      --muted:#5c0939; 
+      --accent:#df3c7a; 
+      --radius:14px;
+      --maxw:1100px;
+      --shadow: 0 8px 24px rgb(133, 19, 99); 
+      --glass: rgba(83, 53, 9, 0.856)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f3f4f6 0%, #eef2f6 100%);
+      color:#0f1724; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:60px;
+    }
+    .container{max-width:var(--maxw); margin:0 auto; padding:20px}
+
+    /* ======= Header / Nav ======= */
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(6px);
+      background:rgba(226, 128, 169, 0.377); 
+      border-bottom:1px solid rgba(15, 23, 36, 0.87); 
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 20px;
+      max-width:var(--maxw); margin:0 auto;
+    }
+    .brand{display:flex; align-items:center; gap:12px} 
+    .logo{
+      width:48px; height:48px; display:grid; place-items:center;
+      border-radius:12px; font-weight:800; color:#880638; 
+      background:linear-gradient(135deg,var(--accent),#f1bfdb); 
+      box-shadow: var(--shadow);
+    }
+    .brand h1{font-size:16px; margin:0}
+    nav ul{list-style:none; display:flex; gap:12px; margin:0; padding:0; align-items:center}
+    nav a{padding:8px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; font-size:14px}
+    nav a:hover{background:rgba(201, 9, 127, 0.932)} 
+
+    /* hamburger */
+    #menu-toggle{display:none}
+    .hamburger{display:none; width:44px; height:44px; align-items:center; justify-content:center; border-radius:10px; cursor:pointer}
+    .hamburger span{width:22px; height:2px; background:#e41978; display:block; margin:3px 0; transition: .25s}
+
+    @media (max-width:820px){
+      nav ul{position:absolute; left:20px; right:20px; top:76px; display:grid; gap:8px; background:var(--card); padding:12px; border-radius:12px; box-shadow:var(--shadow); transform:translateY(-6px); opacity:0; pointer-events:none}
+      #menu-toggle:checked + label + nav ul{transform:none; opacity:1; pointer-events:auto}
+      .hamburger{display:flex}
+      nav ul li.desktop-only{display:none}
+    }
+
+    /* ======= Hero ======= */
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:22px; align-items:start; padding:28px 0}
+    .hero-left h2{font-size:28px; margin:0 0 8px}
+    .lead{color:var(--muted); margin:0 0 16px}
+    .cta{display:inline-block; background:var(--accent); color:#fff; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none}
+
+    .card{
+      background:var(--card); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow);
+    }
+
+    /* ======= Menu sections ======= */
+    .sections{display:grid; gap:18px}
+    .category{display:grid; gap:12px}
+    .category h3{margin:0}
+    .items{display:grid; gap:12px; grid-template-columns: repeat(1,1fr)}
+    .item{
+      display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px;
+      border:1px solid rgba(250, 29, 176, 0.911); background:linear-gradient(180deg, rgba(221, 99, 160, 0.63), rgba(212, 86, 139, 0.98));
+    } 
+    .item img{width:84px; height:64px; object-fit:cover; border-radius:10px; flex-shrink:0} 
+    .meta{flex:1}
+    .meta h4{margin:0 0 6px; font-size:16px} 
+    .meta p{margin:0; color:var(--muted); font-size:13px}
+    .price{font-weight:800; margin-left:12px; white-space:nowrap}
+
+    @media (min-width:760px){
+      .items{grid-template-columns: repeat(2, 1fr)}
+    }
+    @media (min-width:1100px){
+      .hero{grid-template-columns:1fr 360px}
+      .items{grid-template-columns: repeat(3, 1fr)}
+    }
+
+    /* ======= Sidebar rezervasyon / filtre ======= */
+    .sidebar{position:sticky; top:84px}
+    .search{display:flex; gap:8px}
+    .search input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid rgba(36, 29, 15, 0.829)} 
+    .tag{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(15,23,36,.06); font-size:13px}
+
+    /* ======= Footer ======= */
+    footer{margin-top:36px; text-align:center; color:var(--muted); font-size:14px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .flex{display:flex; align-items:center}
+    .gap-8{gap:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">ZB</div> 
+        <div>
+          <h1>Kafe Menü</h1>
+          <div class="muted" style="font-size:13px">Günlük taze lezzetler</div>
+        </div>
+      </div>
+
+      <!-- hamburger for mobile -->
+      <input id="menu-toggle" type="checkbox" />
+      <label class="hamburger" for="menu-toggle" aria-hidden="true" title="Menü">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav>
+        <ul>
+          <li><a href="#baslangic">Başlangıçlar</a></li>
+          <li><a href="#anayemek">Ana Yemekler</a></li>
+          <li><a href="#tatlilar">Tatlılar</a></li>
+          <li class="desktop-only"><a href="#icecekler">İçecekler</a></li>
+          <li><a class="cta" href="#rezervasyon">Rezervasyon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Damak Zevkinize Özel Seçimler</h2>
+        <p class="lead">Göz Alıcı Menü, Eşsiz Lezzetler.</p> 
+        <a class="cta" href="#anayemek">Menüyü Gör</a>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <strong>Haftanın Önerisi</strong>
+          <p class="muted" style="margin-top:6px">Şefin Spesiyeli- Tavuklu Kremalı Makarna.</p> 
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h4 style="margin:0 0 8px">Hızlı Ara</h4>
+          <div class="search" style="margin-bottom:10px">
+            <input id="search" placeholder="Yemek adı veya içerik ara..." />
+            <button onclick="filterItems()">Ara</button>
+          </div>
+          <div>
+            <div style="margin-bottom:8px" class="muted">Etiketler</div>
+            <div class="gap-8" style="display:flex;flex-wrap:wrap">
+              <span class="tag" onclick="filterTag('vegan')">Atıştırmalık</span>
+              <span class="tag" onclick="filterTag('spicy')">Acılı</span> 
+              <span class="tag" onclick="filterTag('gluten')">Özel Soslar</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px">Rezervasyon</h4>
+          <p class="muted" style="margin:0 0 8px">Telefonla: <strong>0 (555) 000 00 00</strong></p>
+          <a class="cta" href="#rezervasyon" style="display:inline-block; margin-top:8px">Masa Ayırt</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======= Menü bölümleri ======= -->
+    <section class="sections">
+
+      <div id="baslangic" class="category card">
+        <h3>Başlangıçlar</h3>
+        <p class="muted">Ara Sıcaklar ve Pratik Atıştırmalar.</p> 
+        <div class="items" id="items-baslangic">
+          <article class="item" data-tags=""> 
+            <img src="https://media.istockphoto.com/id/1498243668/tr/foto%C4%9Fraf/tasty-cheeseburger-with-lettuce-cheddar-cheese-tomato-and-pickles-burger-bun-with-sesame.jpg?s=612x612&w=0&k=20&c=paMnCIbgCgLf8cL5U2AWcmV4HMdMyj6MhMlUlIRDf9E=" alt="Mini Burger">
+            <div class="meta"> 
+              <h4>Mini Burger</h4> 
+              <p class="muted">Domates, Turşu, Özel sos</p> 
+            </div>
+            <div class="price">₺200</div> 
+          </article>
+
+          <article class="item" data-tags="">
+            <img src="https://itikathelalgmbh-o0yw42yu32.live-website.com/wp-content/uploads/2021/06/itikat-nugget-header.png" alt="Çıtır Tavuk Nugger">
+            <div class="meta"> 
+              <h4>Çıtır Tavuk Nugget</h4> 
+              <p class="muted">Barbekü sos, Hardal</p>
+            </div>
+            <div class="price">₺220</div>
+          </article>
+
+          <article class="item" data-tags=""> 
+            <img src="https://i.lezzet.com.tr/images-xxlarge/unlu-patates-kizartmasi-e2cb5b2e-e67b-44ca-8492-7a4d29a88a95" alt="Patates Kızartması">
+            <div class="meta">
+              <h4>Patates Kızartması</h4>
+              <p class="muted">Özel sos ve baharatlar</p> 
+            </div>
+            <div class="price">₺150</div>
+          </article>
+        </div>
+      </div>
+
+      <div id="anayemek" class="category card">
+        <h3>Ana Yemekler</h3>
+        <p class="muted">Doyurucu ana yemekler — ev yapımı soslar ve taze garnitürler.</p>
+        <div class="items" id="items-anayemek"> 
+          <article class="item" data-tags="">
+            <img src="https://ia.tmgrup.com.tr/87d15d/812/467/0/1892/2845/3532?u=http://i.tmgrup.com.tr/sfr/2013/10/11/Orjinal/622574692264.jpg" alt="Somon">
+            <div class="meta">
+              <h4>Izgara Somon</h4>
+              <p class="muted">Fırınlanmış sebzeler, limonlu sos</p>
+            </div>
+            <div class="price">₺350</div>
+          </article>
+
+          <article class="item" data-tags="vegan">
+            <img src="https://neseugur.com/wp-content/uploads/2024/08/eliminasyon-4.png" alt="Vegan Bowl">
+            <div class="meta">
+              <h4>Vegan Bowl</h4>
+              <p class="muted">Quinoa, avokado, fırın sebzeler</p> 
+            </div>
+            <div class="price">₺225</div>
+          </article>
+
+          <article class="item" data-tags="spicy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXSOI4cao153lp6ir1q-93jj7eLx2uq7ZdQQ&s" alt="Pizza"> 
+            <div class="meta">
+              <h4>Pizza</h4>
+              <p class="muted">İnce hamur, bol sucuklu</p> 
+            </div>
+            <div class="price">₺200</div>
+          </article>
+        </div>
+      </div>
+
+      <div id="tatlilar" class="category card">
+        <h3>Tatlilar</h3>
+        <p class="muted">Tatlı kapanışlar — evden yeni çıkmış gibi.</p>
+        <div class="items" id="items-tatlilar">
+          <article class="item" data-tags="">
+            <img src="https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/k%2FPhoto%2FSeries%2F2024-07-how-to-make-perfect-cheesecake%2Fhow-to-make-perfect-cheesecake-319" alt="Cheesecake">
+            <div class="meta">
+              <h4>Cheesecake</h4>
+              <p class="muted">Frambuaz sos ile</p>
+            </div>
+            <div class="price">₺135</div>
+          </article>
+
+          <article class="item" data-tags="vegan">
+            <img src="https://recipesblob.oetker.in/assets/9a89b75f976642dcab8ae407e2f4344e/1272x764/chocolate-brownie.webp" alt="Brownie">
+            <div class="meta">
+              <h4>Brownie</h4>
+              <p class="muted">Bol çikolata soslu </p> 
+            </div>
+            <div class="price">₺150</div>
+          </article>
+        </div>
+      </div>
+
+      <div id="icecekler" class="category card">
+        <h3>İçecekler</h3>
+        <p class="muted">Sıcak & soğuk içecekler.</p>
+        <div class="items" id="items-icecek">
+          <article class="item" data-tags="">
+            <img src="https://www.cdnaws.com/i/mahbubamarket/qi2qQLqi2qQZW3D2ZW3D2ZW3D2LHVUkzZW3D2ZW3D2/images/blog/soguk-kahve-nedir--52.png" alt="Soğuk Kahve">
+            <div class="meta">
+              <h4>Soğuk Kahve</h4>
+              <p class="muted">Karamel sos,Vanilya şurubu, çikolata sos</p> 
+            </div>
+            <div class="price">₺125</div> 
+          </article>
+
+          <article class="item" data-tags="vegan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPp8ZyZwUE3lWjfARq1Kxh_doKuojGxYmwRA&s" alt="Smoothie">
+            <div class="meta">
+              <h4>Meyve Smoothie</h4>
+              <p class="muted">Mevsim meyveleri, badem sütü</p>
+            </div>
+            <div class="price">₺175</div> 
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <div class="muted">© 2025 Kafe Menü — Menüdeki fiyatlar örnek amaçlıdır.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Basit filtreleme: arama ve etiketlere göre göster/gizle
+    function filterItems(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const items = document.querySelectorAll('.item');
+      items.forEach(it=>{
+        const title = it.querySelector('h4').textContent.toLowerCase();
+        const desc = it.querySelector('p')?.textContent.toLowerCase() || '';
+        const matches = (!q) || title.includes(q) || desc.includes(q);
+        it.style.display = matches ? 'flex' : 'none';
+      });
+    }
+    function filterTag(tag){
+      const items = document.querySelectorAll('.item');
+      items.forEach(it=>{
+        const tags = (it.dataset.tags || '').split(',').map(s=>s.trim()).filter(Boolean);
+        it.style.display = tags.includes(tag) ? 'flex' : 'none';
+      });
+    }
+    // Escape filter on double click anywhere
+    document.addEventListener('dblclick', ()=> {
+      document.getElementById('search').value = '';
+      document.querySelectorAll('.item').forEach(i=> i.style.display='flex');
+    });
+  </script>
+</body>
+</html> 
